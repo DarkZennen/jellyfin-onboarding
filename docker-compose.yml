@@ -6,6 +6,7 @@ services:
     environment:
       - JELLYFIN_SERVER_URL=${JELLYFIN_SERVER_URL}
       - WIZARR_URL=${WIZARR_URL}
+      - INVITE_URL_TEMPLATE=${INVITE_URL_TEMPLATE}
       - SERVER_NAME=${SERVER_NAME}
     networks:
       - proxynet

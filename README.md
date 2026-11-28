@@ -181,6 +181,20 @@ For a ready-to-use step template (works whether your Wizarr uses
 database-backed steps or the older JSON import), see
 [`docs/wizarr/README.md`](docs/wizarr/README.md).
 
+## Connecting Authentik (or another invite system)
+
+Wizarr isn't required. Set `INVITE_URL_TEMPLATE` to any sign-up URL,
+with `{code}` where the invite code goes, and "Accept Invite" will open
+that instead. For Authentik:
+
+```
+INVITE_URL_TEMPLATE=https://auth.yourdomain.com/if/flow/default-enrollment-flow/?itoken={code}
+```
+
+When it's set, `WIZARR_URL` is ignored. For the full Authentik setup
+(enrollment flow, groups, invitations, and moving existing Wizarr users
+over), see [`docs/authentik/README.md`](docs/authentik/README.md).
+
 ## Releasing (CI/CD)
 
 This repo ships with GitHub Actions already wired up:
