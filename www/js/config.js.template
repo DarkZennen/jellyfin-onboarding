@@ -11,17 +11,10 @@
 //   JELLYFIN_SERVER_URL   -> your Jellyfin server's public URL
 //
 // OPTIONAL environment variables:
-//   INVITE_URL_TEMPLATE   -> where "Accept Invite" sends people to
-//                            create their account. Use {code} where
-//                            the invite code goes. Works with any
-//                            invite system, e.g. Authentik:
-//                            https://auth.example.com/if/flow/default-enrollment-flow/?itoken={code}
-//                            Takes priority over WIZARR_URL when set.
 //   WIZARR_URL            -> your Wizarr instance's public URL
-//                            (only if you use Wizarr for invites and
-//                            haven't set INVITE_URL_TEMPLATE —
-//                            otherwise leave the default; the invite
-//                            flow simply won't be used)
+//                            (only if you use Wizarr for invites —
+//                            if you don't, leave the default; the
+//                            invite flow simply won't be used)
 //   CLIENT_APP            -> which app people are sent to install:
 //                            "jellyfin" (default, official apps) or
 //                            "moonfin" (needs the Moonbase plugin
@@ -53,15 +46,7 @@ serverUrl:"${JELLYFIN_SERVER_URL}",
 
 wizarrUrl:"${WIZARR_URL}",
 
-inviteUrlTemplate:"${INVITE_URL_TEMPLATE}",
-
 inviteUrl(code){
-
-    if (this.inviteUrlTemplate && this.inviteUrlTemplate.includes("{code}")) {
-
-        return this.inviteUrlTemplate.split("{code}").join(encodeURIComponent(code));
-
-    }
 
     return this.wizarrUrl.replace(/\/$/, "") + "/j/" + code;
 
