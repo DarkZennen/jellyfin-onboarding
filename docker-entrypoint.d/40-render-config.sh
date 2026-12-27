@@ -11,11 +11,12 @@ set -eu
 : "${JELLYFIN_SERVER_URL:=https://jellyfin.yourdomain.com}"
 : "${WIZARR_URL:=https://invites.yourdomain.com}"
 : "${INVITE_URL_TEMPLATE:=}"
+: "${CLIENT_APP:=jellyfin}"
 : "${SERVER_NAME:=My Jellyfin Server}"
 
-export JELLYFIN_SERVER_URL WIZARR_URL INVITE_URL_TEMPLATE SERVER_NAME
+export JELLYFIN_SERVER_URL WIZARR_URL INVITE_URL_TEMPLATE SERVER_NAME CLIENT_APP
 
-envsubst '${JELLYFIN_SERVER_URL} ${WIZARR_URL} ${INVITE_URL_TEMPLATE} ${SERVER_NAME}' \
+envsubst '${JELLYFIN_SERVER_URL} ${WIZARR_URL} ${INVITE_URL_TEMPLATE} ${SERVER_NAME} ${CLIENT_APP}' \
   < /usr/share/nginx/html/js/config.js.template \
   > /usr/share/nginx/html/js/config.js
 

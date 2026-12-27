@@ -22,6 +22,10 @@
 //                            haven't set INVITE_URL_TEMPLATE —
 //                            otherwise leave the default; the invite
 //                            flow simply won't be used)
+//   CLIENT_APP            -> which app people are sent to install:
+//                            "jellyfin" (default, official apps) or
+//                            "moonfin" (needs the Moonbase plugin
+//                            on your server for the browser option)
 //   SERVER_NAME            -> what your server is called, shown to
 //                            end users on the welcome screen and
 //                            "Open ___" buttons (e.g. "That One
@@ -63,7 +67,27 @@ inviteUrl(code){
 
 },
 
-installLinks:{
+clientApp:(function(){
+    const v = ("${CLIENT_APP}" || "jellyfin").toLowerCase();
+    return v === "moonfin" ? "moonfin" : "jellyfin";
+})(),
+
+get clientName(){ return this.clientApp === "moonfin" ? "Moonfin" : "Jellyfin"; },
+
+// Where "Use in Browser" / "Open server" sends people. With Moonfin
+// this is the Moonbase plugin's web app on your own Jellyfin server.
+get webUrl(){
+    const base = this.serverUrl.replace(/\/$/, "");
+    return this.clientApp === "moonfin" ? base + "/Moonfin/Web/" : base;
+},
+
+get installLinks(){
+    return this.clientApp === "moonfin" ? MOONFIN_LINKS : JELLYFIN_LINKS;
+}
+
+};
+
+const JELLYFIN_LINKS={
 
     android:{
         url:"https://play.google.com/store/apps/details?id=org.jellyfin.mobile",
@@ -115,7 +139,20 @@ installLinks:{
         label:"No install needed"
     }
 
-}
+};
+
+const MOONFIN_LINKS={
+
+    android:{url:"https://play.google.com/store/apps/details?id=org.moonfin.androidtv",label:"Get Moonfin on Google Play"},
+    ios:{url:"https://apps.apple.com/app/moonfin/id6761283970",label:"Download Moonfin on the App Store"},
+    windows:{url:"https://apps.microsoft.com/detail/9plb327dd51d",label:"Get Moonfin on the Microsoft Store"},
+    macos:{url:"https://apps.apple.com/app/moonfin/id6761283970",label:"Download Moonfin on the Mac App Store"},
+    linux:{url:"https://github.com/Moonfin-Client/Moonfin-Core/releases",label:"Download Moonfin for Linux"},
+    firetv:{url:"https://www.amazon.com/Moonfin/dp/B0H76BG3DW",label:"Get Moonfin on the Amazon Appstore"},
+    roku:{url:"https://channelstore.roku.com/details/92a83c9f4112b76a7bcee3dc076254ca:3251a91bf7af7339652d5409ccfdcb39/moonfin",label:"Add the Moonfin Roku Channel"},
+    androidtv:{url:"https://play.google.com/store/apps/details?id=org.moonfin.androidtv",label:"Get Moonfin on Google Play (Android TV / Google TV)"},
+    appletv:{url:"https://apps.apple.com/app/moonfin/id6761283970",label:"Download Moonfin on the App Store"},
+    browser:{url:null,label:"No install needed"}
 
 };
 
@@ -129,7 +166,7 @@ const DEVICE_CATALOG=[
     { id:"firetv",    icon:"🔥", name:"Fire TV",               description:"Amazon Fire TV or Fire TV Stick." },
     { id:"roku",      icon:"📺", name:"Roku",                  description:"Roku streaming device or Roku TV." },
     { id:"androidtv", icon:"📺", name:"Android TV / Google TV",description:"Android TV, Google TV, or Nvidia Shield." },
-    { id:"appletv",   icon:"📺", name:"Apple TV",              description:"Apple TV 4K or HD, via Swiftfin." },
+    { id:"appletv",   icon:"📺", name:"Apple TV",              description:"Apple TV 4K or HD." },
     { id:"browser",   icon:"🌐", name:"Web Browser",           description:"Watch right in your browser, no install." }
 
 ];
@@ -148,7 +185,7 @@ function continueOnPhoneUrl() {
 
 }
 
-const INSTALL_INSTRUCTIONS = {
+const JELLYFIN_INSTRUCTIONS = {
 
     firetv: [
         "On your Fire TV remote, press Home.",
@@ -177,3 +214,37 @@ const INSTALL_INSTRUCTIONS = {
     ]
 
 };
+
+const MOONFIN_INSTRUCTIONS = {
+
+    firetv: [
+        "On your Fire TV remote, press Home.",
+        "Go to Find → Search.",
+        "Search for \"Moonfin\" and select it.",
+        "Select Get / Download, then Open once it's installed."
+    ],
+
+    roku: [
+        "On your Roku remote, press Home.",
+        "Go to Streaming Channels → Search Channels.",
+        "Search for \"Moonfin\" and select it.",
+        "Select Add Channel, then open it once it's installed."
+    ],
+
+    androidtv: [
+        "On your Android TV / Google TV, open the Google Play Store app.",
+        "Search for \"Moonfin\".",
+        "Select Install, then Open once it's installed."
+    ],
+
+    appletv: [
+        "On your Apple TV, open the App Store app.",
+        "Search for \"Moonfin\".",
+        "Select Get, then Open once it's installed."
+    ]
+
+};
+
+const INSTALL_INSTRUCTIONS = CONFIG.clientApp === "moonfin"
+    ? MOONFIN_INSTRUCTIONS
+    : JELLYFIN_INSTRUCTIONS;

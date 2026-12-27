@@ -141,6 +141,15 @@ possible to configure a deployment purely through Docker environment
 variables — including, eventually, through an Unraid Community Apps
 template, where each variable becomes a field in the template's GUI.
 
+### Choosing the client app (Jellyfin or Moonfin)
+
+By default the wizard sends people to the official Jellyfin apps. Set
+`CLIENT_APP=moonfin` to send them to [Moonfin](https://github.com/Moonfin-Client)
+instead (Android, Android TV, Fire TV, iOS, macOS, Apple TV, Windows, Linux
+and Roku). If you run the Moonbase plugin, "Use in Browser" opens its web app
+at `<your server>/Moonfin/Web/`. Samsung and LG TVs are not listed because
+Moonfin is sideload-only there.
+
 ### Deploying without Docker
 
 `www/` is a plain static site with no build step. Any static file host

@@ -187,7 +187,7 @@ const UI = {
 
             if (openBtn) {
 
-                openBtn.onclick = () => window.open(CONFIG.serverUrl, "_blank");
+                openBtn.onclick = () => window.open(CONFIG.webUrl, "_blank");
 
             }
 
@@ -261,7 +261,7 @@ const UI = {
 
         if (openBtn) {
 
-            openBtn.onclick = () => window.open(CONFIG.serverUrl, "_blank");
+            openBtn.onclick = () => window.open(CONFIG.webUrl, "_blank");
 
         }
 
@@ -295,7 +295,7 @@ const UI = {
 
         if (openBtn) {
 
-            openBtn.onclick = () => window.open(CONFIG.serverUrl, "_blank");
+            openBtn.onclick = () => window.open(CONFIG.webUrl, "_blank");
 
         }
 

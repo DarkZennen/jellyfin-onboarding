@@ -239,7 +239,7 @@ if (TV_PLATFORMS.includes(device.id)) {
 
     <p class="description">
         Since you're not on your ${device.name} right now,
-        here's how to install Jellyfin directly on it:
+        here's how to install ${CONFIG.clientName} directly on it:
     </p>
 
     <div class="tv-steps">
@@ -286,7 +286,7 @@ ${Pages.progress(3)}
 
 <p class="description">
     Here's your server address, and how to get the
-    Jellyfin app for ${device.name}.
+    ${CONFIG.clientName} app for ${device.name}.
 </p>
 
 <div class="server-box">
@@ -313,7 +313,7 @@ ${qrSection}
 </div>
 
 <div id="installCopyToast" class="copy-toast" style="display:none;">
-    📋 Server address copied! Paste it when Jellyfin asks for a server.
+    📋 Server address copied! Paste it when ${CONFIG.clientName} asks for a server.
 </div>
 
 <button id="openServerButton" class="secondary-btn">Open ${CONFIG.serverName} →</button>
